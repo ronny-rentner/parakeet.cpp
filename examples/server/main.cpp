@@ -308,6 +308,13 @@ int main(int argc, char** argv) {
             boost = boost_cache;
         }
 
+        std::vector<std::string> allowed_scripts;
+        for (const auto& field : req.get_file_values("allowed_scripts")) {
+            std::istringstream names(field.content);
+            std::string name;
+            while (names >> name) allowed_scripts.push_back(name);
+        }
+
         std::vector<std::pair<std::string, std::string>> spelling;
         for (const auto& field : req.get_file_values("spelling")) {
             std::istringstream lines(field.content);
@@ -348,7 +355,12 @@ int main(int argc, char** argv) {
                 // the tagger (not thread-safe) takes the lock.
                 std::unique_lock<std::mutex> lock(infer_mu, std::defer_lock);
                 if (!pooled) lock.lock();
-                tr = model->transcribe_with_timestamps(pcm, sr, pk::Decoder::kDefault, "", boost.get());
+                try {
+                    tr = model->transcribe_with_timestamps(pcm, sr, pk::Decoder::kDefault, "", boost.get(), allowed_scripts);
+                } catch (const std::invalid_argument& e) {
+                    fail(400, e.what());
+                    return;
+                }
 
                 // Sound tagging is verbose_json-only so json/text requests never
                 // pay for it. Runs under the same lock as ASR: the tagger is not
@@ -376,7 +388,7 @@ int main(int argc, char** argv) {
                     }
                 }
             }
-            tr.text = correct_spelling(tr.text, spelling);
+            tr.text = correct_spelling(tr.text, std::move(spelling));
             Response out = format_transcription(tr, fmt, duration_sec, include_words,
                                                 have_sounds ? &sound_events : nullptr);
             res.set_content(out.body, out.content_type.c_str());

@@ -8,6 +8,7 @@ Build-Depends: debhelper-compat (= 13),
                cmake,
                git,
                glslc,
+               libicu-dev,
                libvulkan-dev
 
 Package: parakeet-cli
@@ -20,7 +21,7 @@ Description: NVIDIA Parakeet speech recognition command line tool
 Package: parakeet-server
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Recommends: curl
+Recommends: curl, libicu78
 Description: NVIDIA Parakeet speech recognition HTTP server
  parakeet-server answers POST /v1/audio/transcriptions like the OpenAI
  API, with phrase boosting, model selection per request and unloading of

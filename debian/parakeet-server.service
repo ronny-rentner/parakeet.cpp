@@ -10,9 +10,9 @@ Environment=PARAKEET_DEVICE=Vulkan0
 EnvironmentFile=-/etc/default/parakeet-server
 ExecStart=/usr/bin/parakeet-server --model ${PARAKEET_MODEL} --threads 4 $PARAKEET_ARGS
 CPUAffinity=0-7
-Nice=-10
-LimitNICE=-10
-CPUWeight=300
+# Lowest real-time priority: ahead of all normal programs, behind the real-time audio threads that capture the speech.
+CPUSchedulingPolicy=rr
+CPUSchedulingPriority=1
 IOWeight=300
 Restart=on-failure
 

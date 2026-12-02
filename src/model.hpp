@@ -111,11 +111,16 @@ public:
     // Transcribe raw mono float PCM, returning the flat text plus per-word and
     // per-token timestamps + confidence (matching NeMo timestamps=True +
     // 'max_prob' confidence). If `sample_rate != 16000` the audio is linearly
-    // resampled to 16 kHz first. Throws std::runtime_error on failure.
+    // resampled to 16 kHz first. Throws std::runtime_error on inference failure.
+    // `allowed_scripts` filters TDT tokens by Unicode script name or alias.
+    // An empty list allows all scripts. With a nonempty list, this method throws
+    // std::invalid_argument if the model lacks TDT support, the ICU runtime is
+    // unavailable, or a script name is unknown.
     Transcription transcribe_with_timestamps(
         const std::vector<float>& pcm, int sample_rate,
         Decoder decoder = Decoder::kDefault,
-        const std::string& target_lang = "", const PhraseBoost* boost = nullptr) const;
+        const std::string& target_lang = "", const PhraseBoost* boost = nullptr,
+        const std::vector<std::string>& allowed_scripts = {}) const;
 
     // Convenience: transcribe a WAV file with timestamps + confidence.
     Transcription transcribe_path_with_timestamps(
@@ -227,7 +232,8 @@ private:
     // two timestamp entry points.
     Transcription transcribe_16k_with_timestamps(
         const std::vector<float>& pcm16k, Decoder decoder,
-        const std::string& target_lang = "", const PhraseBoost* boost = nullptr) const;
+        const std::string& target_lang = "", const PhraseBoost* boost = nullptr,
+        const std::vector<int32_t>* blocked_tokens = nullptr) const;
 
     // VAD path: encode each 16 kHz clip on its own, decode them in groups of up
     // to kVadDecodeGroup with the exact batched decode (TDT and RNNT; CTC decodes
@@ -270,6 +276,10 @@ private:
 
     mutable std::once_flag decoder_once_;
     mutable std::unique_ptr<DecoderObjects> decoder_;
+
+    mutable std::mutex script_filter_mu_;
+    mutable std::vector<std::string> cached_allowed_scripts_;
+    mutable std::shared_ptr<const std::vector<int32_t>> cached_blocked_tokens_;
 
     // Declared last so the pool is destroyed before the loader and decoder
     // objects it computes against.

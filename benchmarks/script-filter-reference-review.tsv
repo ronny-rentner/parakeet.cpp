@@ -1,0 +1,68 @@
+file	expected	reference_basis	evidence
+recordings/2026-11-14/07-08-31.wav	submit	context	Recorder log 4998: The timings make no sense whatsoever. Submit.
+recordings/2026-11-14/08-09-44.wav	submit	context	Recorder log 7941: Well, obviously not the part relying on the makefile, but the other part. Submit.
+recordings/2026-11-14/08-19-44.wav	no	context	Recorder log 8991-9063: repeated rejection and requests to correct the sentence; isolated Но.
+recordings/2026-11-14/09-35-00.wav		unverified	Surrounding German conversation does not establish this segment's words.
+recordings/2026-11-14/09-36-19.wav		unverified	Surrounding German conversation does not establish this segment's words.
+recordings/2026-11-14/14-53-14.wav		unverified	Smart Turn audio discussion; exact possessive and end/ending wording unresolved.
+recordings/2026-11-14/14-54-47.wav	submit	context	Recorder log 17803-17858: Smart Turn question followed by two short command attempts.
+recordings/2026-11-14/14-54-52.wav	submit	context	Recorder log 17803-17858: Smart Turn question followed by two short command attempts; isolated Субмит.
+recordings/2026-11-15/16-05-58.wav		unverified	Surrounding German conversation does not establish this segment's words.
+recordings/2026-11-16/06-52-28.wav	message	context	Recorder log 46361-46441: shorten the number of turns and do several attempts in one [message].
+recordings/2026-11-16/06-55-21.wav	submit	context	Recorder log 46628: I don't understand the part that comes after, but submit.
+recordings/2026-11-16/12-22-05.wav	of	context	Recorder log 60216: Put a comment in the config file that it must be multiples of.
+recordings/2026-11-16/12-26-40.wav	vad	context	Recorder log 60651: block size is half the VAD; following segment says window size.
+recordings/2026-11-16/15-49-10.wav	submit	context	Recorder log 69991-70030: So overall it looks pretty snappy now; followed by Субмит.
+recordings/2026-11-16/16-48-44.wav	submit	context	Recorder log 73286-73325: Comment that too; short Сатмы follows. Probable command; weaker reference.
+recordings/2026-11-16/17-00-36.wav	silence	context	Recorder log 74213-74252: I think I turned the VAD silence; next segment says period.
+recordings/2026-11-16/20-02-19.wav	audio	context	Recorder log 81864-81935: cutting off the VAD [audio]; followed by after VAD silence.
+recordings/2026-11-16/20-02-52.wav	submit	context	Recorder log 81980-82018: already in use since a while; followed by Субмит.
+recordings/2026-11-16/20-29-17.wav		unverified	Isolated output and empty combined transcript do not establish intended words.
+recordings/2026-11-17/10-11-43.wav	fix it	context	Recorder log 89041-89084: Yes, fix it; shortly afterward Фикс ит.
+recordings/2026-11-17/10-18-58.wav	be	context	Recorder log 89732: Well, the counts don't need to be.
+recordings/2026-11-17/12-55-54.wav		unverified	Хм дум дум does not establish whether speech, humming, or another sound should be transcribed.
+recordings/2026-11-17/14-09-30.wav	submit	user-confirmed	Root benchmarks/fixtures/README.md: Submit around 28 seconds in 2026-11-17-14-10-02.wav; isolated Соплет.
+recordings/2026-11-17/14-46-21.wav		unverified	Why do followed by Ты риту does not establish this segment's words.
+recordings/2026-11-17/15-24-43.wav		unverified	Combined Clear learning and isolated Кледовым leave the intended wording unresolved.
+recordings/2026-11-17/18-39-13.wav		unverified	Combined So I must do does not establish the isolated segment's words.
+recordings/2026-11-18/06-40-57.wav		unverified	Мэтч could represent different words; no specific correction found.
+recordings/2026-11-18/06-57-26.wav	ok	context	Recorder log 108977-109075: Окей introducing further instructions; spelling OK accepted.
+recordings/2026-11-18/08-14-08.wav		unverified	Цоев and subsequent complaint do not establish the segment's words.
+recordings/2026-11-18/11-33-57.wav		unverified	Первый between comment complaints does not establish the segment's words.
+recordings/2026-11-18/16-05-36.wav	submit	context	Recorder log 128022-128084: Check it; followed by Субмит.
+recordings/2026-11-18/19-06-58.wav		unverified	Принцип has no usable surrounding wording.
+recordings/2026-11-19/08-52-57.wav		unverified	Long Cyrillic passage; intended speech and speaker not independently established.
+recordings/2026-11-19/08-53-03.wav		unverified	Long Cyrillic passage; intended speech and speaker not independently established.
+recordings/2026-11-19/08-53-07.wav		unverified	Long Cyrillic passage; intended speech and speaker not independently established.
+recordings/2026-11-19/08-53-10.wav		unverified	Cyrillic passage; intended speech and speaker not independently established.
+recordings/2026-11-20/10-44-52.wav		unverified	Check those out before И вот средные вещи does not establish the segment's words.
+recordings/2026-11-20/17-07-08.wav		unverified	Оли between separate instructions; intended word unresolved.
+recordings/2026-11-21/12-46-04.wav		unverified	Combined German conversation differs substantially; segment reference unresolved.
+recordings/2026-11-22/07-38-05.wav	sleeps	context	Recorder log 175327-175403: hard coded sleeps; I want you to remove all fixed [sleeps]. They are bad.
+recordings/2026-11-22/07-38-19.wav	only	context	Recorder log 175432-175457: [Only] fixed time is allowed for something like key press and release.
+recordings/2026-11-22/08-22-12.wav	rule	context	Recorder log 177078: It's your trash, you added this shit, despite the rule.
+recordings/2026-11-22/15-09-40.wav		unverified	Polish-looking current output and Cyrillic historical output do not establish intended wording.
+recordings/2026-11-24/06-41-10.wav	update	context	Recorder log 199889: It seems my version is super old, can we update?
+recordings/2026-11-24/09-37-28.wav	no	context	Recorder log 209203: No. We're not running the scripts again.
+recordings/2026-11-24/10-26-52.wav		unverified	Repeated syllables do not establish whether a word transcript is appropriate.
+recordings/2026-11-25/05-47-39.wav	strange	context	Recorder log 218948-218999: That you need a saved frame is somehow [strange]. Not really understandable to me.
+recordings/2026-11-25/12-25-40.wav	brilliant	context	Recorder log 228946: Finally I can speak the full text and the input will grow and so on. Brilliant.
+recordings/2026-11-25/12-27-57.wav	hmm	context	Recorder log 229121: All right. All right. Hmm.
+recordings/2026-11-28/07-17-11.wav		unverified	Mixed-script isolated output does not establish intended wording.
+recordings/2026-11-28/08-22-57.wav	yes or no	context	Recorder log 259336: Are you aware of this? Yes or no?
+recordings/2026-11-28/08-28-17.wav	how	context	Recorder log 259851: Is that upstream behaviour depinning how.
+recordings/2026-11-28/08-50-10.wav	fork	context	Recorder log 261570: So I want you to fork codex.
+recordings/2026-11-29/06-23-15.wav	a small	context	Recorder log 262748: A small plan.
+recordings/2026-11-29/06-41-17.wav		unverified	Combined B wrapper suggests bwrap, but exact spoken wording and word segmentation unresolved.
+recordings/2026-11-29/06-43-46.wav	back	context	Recorder log 264124: no channel for communication back from GNOME to the recorder.
+recordings/2026-11-30/12-00-34.wav	submit	context	Recorder log 271128-271195: final short utterance after if any operation fails. Probable Submit command; weaker reference.
+recordings/2026-11-30/13-08-36.wav	escape	context	Recorder log 274324: GWCTL supports keys so we can actually send keys like escape.
+recordings/2026-11-30/13-32-15.wav	script	context	Recorder log 275627-275677: installing the native hosts [script]; then the script at a defined location.
+recordings/2026-11-30/14-02-57.wav	escape	context	Repeated Эскейп while testing spoken key commands; same word established in preceding key discussion.
+recordings/2026-11-30/14-03-00.wav	escape	context	Repeated Эскейп while testing spoken key commands; same word established in preceding key discussion.
+recordings/2026-11-30/14-03-14.wav	escape	context	Repeated Эскейп while testing spoken key commands; same word established in preceding key discussion.
+recordings/2026-11-30/14-03-38.wav	escape	context	Repeated Эскейп while testing spoken key commands; same word established in preceding key discussion.
+recordings/2026-11-30/14-03-47.wav	escape	context	Repeated Эскейп while testing spoken key commands; same word established in preceding key discussion.
+recordings/2026-11-30/14-03-57.wav	escape	context	Repeated Эскейп while testing spoken key commands; same word established in preceding key discussion.
+recordings/2026-11-30/14-04-03.wav	escape	context	Repeated Эскейп while testing spoken key commands; same word established in preceding key discussion.
+recordings/2026-12-01/05-10-16.wav	any channels	user-confirmed	User identified any channels in this conversation.

@@ -1,3 +1,12 @@
+parakeet-cpp (0.6.1+git20261202.18fd737-1) forky; urgency=medium
+
+  * Accept allowed_scripts on TDT transcription requests. For example,
+    allowed_scripts=Latin excludes Cyrillic text from the transcript.
+  * Run the server service with round-robin scheduling at real-time priority 1.
+  * Enable Mesa's low-latency mode for Intel GPUs in the service defaults.
+
+ -- Ronny Rentner <debian@ronny-rentner.de>  Wed, 02 Dec 2026 08:14:27 +0100
+
 parakeet-cpp (0.6.1+git20261106.3442a9b-2) forky; urgency=medium
 
   * Restart a running server after upgrades without starting it on initial

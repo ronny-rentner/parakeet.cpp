@@ -18,6 +18,11 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Install libicu-dev
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libicu-dev
+
       - name: configure
         # GGML_NATIVE=OFF for portability in CI (no host-cpu ISA extensions)
         run: cmake -B build -DPARAKEET_BUILD_TESTS=ON -DGGML_NATIVE=OFF
@@ -31,6 +36,13 @@ jobs:
         # cached NeMo checkpoint.  Those will run in a separate workflow_dispatch
         # job once a models bundle is published (Phase 4).
         run: ctest --test-dir build --output-on-failure -LE model
+
+      - name: Test with an unavailable ICU runtime
+        run: |
+          icu_version=$(pkg-config --modversion icu-uc)
+          mkdir -p build/without-icu
+          touch "build/without-icu/libicuuc.so.${icu_version%%.*}"
+          LD_LIBRARY_PATH="$PWD/build/without-icu" build/tests/test_script_filter --without-icu
 
       - name: build without ced and voice-detect (PARAKEET_WITH_CED=OFF, PARAKEET_WITH_VOICEDETECT=OFF)
         # PARAKEET_WITH_CED and PARAKEET_WITH_VOICEDETECT are on by default, so
@@ -75,7 +87,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake build-essential curl ca-certificates
+          sudo apt-get install -y cmake build-essential curl ca-certificates libicu-dev
 
       - name: Configure
         run: |
@@ -132,7 +144,7 @@ jobs:
       - name: Install system build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake build-essential python3 python3-venv python3-pip
+          sudo apt-get install -y cmake build-essential python3 python3-venv python3-pip libicu-dev
 
       - name: Set up Python venv
         # CPU-only torch wheel; nemo_toolkit[asr] + gguf from requirements.txt.

@@ -1,6 +1,8 @@
 #!/usr/bin/make -f
 
-export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all optimize=+lto
+export DEB_CFLAGS_MAINT_STRIP = -g
+export DEB_CXXFLAGS_MAINT_STRIP = -g
 UPSTREAM_VERSION = $(shell dpkg-parsechangelog -SVersion | sed 's/-[^-]*$$//')
 
 %:
@@ -27,3 +29,6 @@ override_dh_auto_install:
 # The service cannot run before a model is fetched; see README.Debian.
 override_dh_installsystemd:
 	dh_installsystemd --no-enable --no-start --restart-after-upgrade
+
+override_dh_strip:
+	dh_strip --no-automatic-dbgsym

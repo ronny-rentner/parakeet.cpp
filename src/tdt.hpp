@@ -81,7 +81,8 @@ std::vector<int32_t> tdt_greedy(const PredictionNet& pred, const Joint& joint,
                                 const std::vector<int32_t>& durations,
                                 int blank_id, int max_symbols,
                                 std::vector<TokenInfo>* tokens = nullptr,
-                                const PhraseBoost* boost = nullptr);
+                                const PhraseBoost* boost = nullptr,
+                                const std::vector<int32_t>* blocked_tokens = nullptr);
 
 // Sequence-level beam search for TDT models, matching NeMo BeamTDTInfer's
 // `default_beam_search`:
