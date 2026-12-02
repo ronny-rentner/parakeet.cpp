@@ -114,6 +114,11 @@ jobs:
           echo "version=${version}" >> "$GITHUB_OUTPUT"
           echo "cmake_version=${version#v}" >> "$GITHUB_OUTPUT"
 
+      - name: Install libicu-dev
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libicu-dev
+
       - name: Install Vulkan SDK (LunarG, x64)
         if: matrix.backend == 'vulkan' && matrix.arch == 'x64'
         run: |
@@ -317,6 +322,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+
+      - name: Install icu4c
+        run: |
+          brew install icu4c
+          echo "ICU_ROOT=$(brew --prefix icu4c)" >> "$GITHUB_ENV"
 
       - name: Determine version
         id: ver

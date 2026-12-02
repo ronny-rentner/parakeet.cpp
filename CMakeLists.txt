@@ -106,6 +106,7 @@ if(PARAKEET_WITH_VOICEDETECT)
 endif()
 
 set(PARAKEET_SRC
+    src/script_filter.cpp
     src/parakeet.cpp
     src/model.cpp
     src/vad_head.cpp
@@ -180,10 +181,14 @@ if(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64" AND NOT APPLE AND NOT MSVC)
   set_property(SOURCE src/ternary_kernels_neon.cpp APPEND PROPERTY COMPILE_OPTIONS "-march=armv8.2-a+dotprod")
 endif()
 target_include_directories(parakeet PUBLIC include PRIVATE src ${CMAKE_SOURCE_DIR}/third_party)
+if(NOT WIN32)
+  find_path(ICU_INCLUDE_DIR unicode/uchar.h HINTS "${ICU_ROOT}" ENV ICU_ROOT PATH_SUFFIXES include REQUIRED)
+  target_include_directories(parakeet PRIVATE "${ICU_INCLUDE_DIR}")
+endif()
 target_compile_definitions(parakeet PUBLIC $<$<CXX_COMPILER_ID:MSVC>:_USE_MATH_DEFINES>)
 target_compile_definitions(parakeet PRIVATE PARAKEET_VERSION="${PARAKEET_VERSION}")
 target_link_libraries(parakeet PUBLIC ggml)
-target_link_libraries(parakeet PRIVATE dr_wav_impl)
+target_link_libraries(parakeet PRIVATE dr_wav_impl ${CMAKE_DL_LIBS})
 
 if(PARAKEET_WITH_CED)
   target_link_libraries(parakeet PRIVATE ced)

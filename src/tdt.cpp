@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cassert>
 #include <cmath>
+#include <limits>
 #include <stdexcept>
 #include <utility>
 
@@ -13,7 +14,8 @@ std::vector<int32_t> tdt_greedy(const PredictionNet& pred, const Joint& joint,
                                 const std::vector<float>& enc, int T, int enc_hidden,
                                 const std::vector<int32_t>& durations,
                                 int blank_id, int max_symbols,
-                                std::vector<TokenInfo>* tokens, const PhraseBoost* boost) {
+                                std::vector<TokenInfo>* tokens, const PhraseBoost* boost,
+                                const std::vector<int32_t>* blocked_tokens) {
     assert((int)enc.size() == (size_t)T * enc_hidden);
     assert(!durations.empty());
 
@@ -81,6 +83,8 @@ std::vector<int32_t> tdt_greedy(const PredictionNet& pred, const Joint& joint,
 
             // Split: token logits [0, token_count), duration logits [token_count, V_plus).
             if (boost) boost->apply(logits, boost_state);
+            if (blocked_tokens)
+                for (int32_t id : *blocked_tokens) logits[id] = -std::numeric_limits<float>::infinity();
             const int k   = decode_argmax(logits.data(), token_count);
             const int d_k = decode_argmax(logits.data() + token_count, num_dur);
             skip = durations[d_k];

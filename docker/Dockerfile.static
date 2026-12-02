@@ -35,7 +35,7 @@ ARG GGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16
 ARG PARAKEET_VERSION=0.0.1
 ARG JOBS=8
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        build-essential cmake git ca-certificates \
+        build-essential cmake git libicu-dev ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY . .

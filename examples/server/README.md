@@ -121,6 +121,16 @@ fetcher used by `--model`.
   another GGUF, for example `tdt-0.6b-v3-q8_0.gguf`. Empty uses the server
   default.
 - `response_format`: `json` (default), `text`, `verbose_json`.
+- `allowed_scripts` accepts any Unicode `Script` name or alias recognized by the
+  server's ICU version, such as `Latin` or `Latn`. Separate multiple names with
+  whitespace (for example, `Latin Greek Cyrillic`) or repeat the field.
+  Tokens containing a script outside the requested list are excluded during TDT
+  decoding. Spaces, digits, shared punctuation and combining accents remain
+  available. Omit the field or leave it empty to allow all scripts without loading
+  ICU. A filtered request returns HTTP 400 if its script name is unknown or the
+  ICU runtime is unavailable. On Linux the error names the required `libicuuc.so`
+  version. See the `Script (sc)` section of the
+  [Unicode alias list](https://www.unicode.org/Public/UCD/latest/ucd/PropertyValueAliases.txt).
 - `boost`: words or phrases to favor during TDT decoding, one per line, each
   followed by its non-negative strength, for example `symlink 4`, `home dir 4`,
   `code 8`. The field may be repeated. Matching ignores English letter case and

@@ -236,6 +236,10 @@ parakeet_capi_free(ctx);
 
 ## Build
 
+Source builds use the ICU headers from `libicu-dev` on Debian/Ubuntu, Homebrew
+`icu4c` on macOS (`export ICU_ROOT="$(brew --prefix icu4c)"`), or the Windows SDK.
+Only transcriptions that request `allowed_scripts` load the ICU runtime.
+
 ```sh
 git clone --recursive https://github.com/mudler/parakeet.cpp
 cd parakeet.cpp
